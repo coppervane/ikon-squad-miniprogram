@@ -1,0 +1,143 @@
+<view class="container" wx:if="{{group}}">
+  <!-- 队伍状态头部 -->
+  <view class="status-header status-{{group.status}}">
+    <view class="status-info">
+      <text class="status-label">{{statusText}}</text>
+      <text class="status-desc" wx:if="{{group.status === 'open'}}">还差 {{5 - group.members.length}} 人满员</text>
+      <text class="status-desc" wx:elif="{{group.status === 'full'}}">人齐了! 可以开始购买</text>
+      <text class="status-desc" wx:else>已完成购买</text>
+    </view>
+    <view class="status-badge">{{group.members.length}}/5</view>
+  </view>
+
+  <!-- 队伍信息 -->
+  <view class="card">
+    <view class="group-title">{{group.name}}</view>
+    <view class="group-note" wx:if="{{group.note}}">{{group.note}}</view>
+    <view class="group-meta">
+      <text>创建于 {{createdAtText}}</text>
+    </view>
+  </view>
+
+  <!-- 成员列表 -->
+  <view class="card members-card">
+    <view class="card-title">队伍成员</view>
+    <view class="members-list">
+      <view class="member-item" wx:for="{{group.members}}" wx:key="openId">
+        <view class="member-info">
+          <image
+            class="member-avatar-lg"
+            src="{{item.avatarUrl || '/images/default-avatar.png'}}"
+            mode="aspectFill"
+          ></image>
+          <view class="member-detail">
+            <text class="member-name">{{item.nickname}}</text>
+            <text class="member-time">{{index === 0 ? '队长 · ' : ''}}{{item.joinedAtText}}</text>
+          </view>
+        </view>
+        <view class="member-badge" wx:if="{{index === 0}}">队长</view>
+      </view>
+
+      <!-- 空位 -->
+      <view class="member-item empty-member" wx:for="{{emptySlots}}" wx:key="*this">
+        <view class="member-info">
+          <view class="member-avatar-lg empty-avatar">
+            <text>?</text>
+          </view>
+          <view class="member-detail">
+            <text class="member-name empty-name">等待加入...</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注/聊天区域 -->
+  <view class="card notes-card">
+    <view class="card-title">群聊留言</view>
+    <view class="notes-list" wx:if="{{group.messages && group.messages.length > 0}}">
+      <view class="note-item" wx:for="{{group.messages}}" wx:key="time">
+        <text class="note-author">{{item.nickname}}</text>
+        <text class="note-content">{{item.content}}</text>
+        <text class="note-time">{{item.timeText}}</text>
+      </view>
+    </view>
+    <view class="empty-notes" wx:else>
+      <text>暂无留言</text>
+    </view>
+    <view class="note-input-bar" wx:if="{{isMember}}">
+      <input
+        class="note-input"
+        placeholder="说点什么..."
+        value="{{messageInput}}"
+        bindinput="onMessageInput"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+      />
+      <button class="note-send-btn" bindtap="sendMessage" size="mini">发送</button>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-area">
+    <button
+      wx:if="{{canJoin}}"
+      class="btn-primary"
+      bindtap="joinGroup"
+    >
+      加入队伍
+    </button>
+
+    <button
+      wx:if="{{isMember}}"
+      class="btn-secondary"
+      open-type="share"
+    >
+      邀请好友加入
+    </button>
+
+    <view wx:if="{{group.status === 'full' && isCreator}}" class="purchase-section">
+      <button class="btn-primary purchase-btn" bindtap="markPurchased">
+        标记为已购买
+      </button>
+      <text class="purchase-hint">购买完成后点击，通知所有队友</text>
+    </view>
+  </view>
+</view>
+
+<!-- 加入确认弹窗 -->
+<view class="modal-mask" wx:if="{{showJoinModal}}" bindtap="closeJoinModal">
+  <view class="modal-content" catchtap>
+    <view class="modal-title">加入队伍</view>
+    <view class="modal-body">
+      <view class="form-item">
+        <view class="form-label">你的昵称</view>
+        <input
+          class="form-input"
+          placeholder="输入昵称"
+          maxlength="12"
+          value="{{joinNickname}}"
+          bindinput="onJoinNicknameInput"
+        />
+      </view>
+      <view class="form-item">
+        <view class="age-confirm" bindtap="toggleJoinAge">
+          <view class="checkbox {{joinAgeConfirmed ? 'checked' : ''}}">
+            <text wx:if="{{joinAgeConfirmed}}">✓</text>
+          </view>
+          <text class="age-text">我确认年龄在 23-28 岁之间</text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-actions">
+      <button class="modal-btn cancel" bindtap="closeJoinModal">取消</button>
+      <button class="modal-btn confirm" bindtap="confirmJoin">确认加入</button>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-page" wx:if="{{!group && loading}}">
+  <view class="loading-spinner"></view>
+  <text>加载中...</text>
+</view>

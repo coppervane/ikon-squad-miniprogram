@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/create/create",
+    "pages/detail/detail",
+    "pages/my/my"
+  ],
+  "window": {
+    "backgroundColor": "#F0F4F8",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1A5276",
+    "navigationBarTitleText": "Ikon 组队",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8E9AAF",
+    "selectedColor": "#1A5276",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "组队大厅",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的队伍",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

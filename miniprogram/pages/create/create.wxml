@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">发起新队伍</text>
+    <text class="page-desc">创建后自动加入，分享给好友一起拼团</text>
+  </view>
+
+  <view class="form-section">
+    <!-- 队伍名称 -->
+    <view class="form-item">
+      <view class="form-label">队伍名称 <text class="required">*</text></view>
+      <input
+        class="form-input"
+        placeholder="例如: 北京滑雪群组队"
+        maxlength="20"
+        value="{{name}}"
+        bindinput="onNameInput"
+      />
+      <view class="form-hint">{{name.length}}/20</view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <view class="form-label">备注信息</view>
+      <textarea
+        class="form-textarea"
+        placeholder="例如: 限北京地区，需要3月底前凑齐"
+        maxlength="100"
+        value="{{note}}"
+        bindinput="onNoteInput"
+      />
+      <view class="form-hint">{{note.length}}/100</view>
+    </view>
+
+    <!-- 昵称 -->
+    <view class="form-item">
+      <view class="form-label">你的昵称 <text class="required">*</text></view>
+      <input
+        class="form-input"
+        placeholder="输入你的昵称"
+        maxlength="12"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <!-- 年龄确认 -->
+    <view class="form-item">
+      <view class="form-label">年龄确认 <text class="required">*</text></view>
+      <view class="age-confirm" bindtap="toggleAgeConfirm">
+        <view class="checkbox {{ageConfirmed ? 'checked' : ''}}">
+          <text wx:if="{{ageConfirmed}}">✓</text>
+        </view>
+        <text class="age-text">我确认年龄在 23-28 岁之间（Squad Pack 要求）</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="info-card card">
+    <view class="info-title">Squad Pack 说明</view>
+    <view class="info-list">
+      <text class="info-item">· 需要 5 人组队，年龄 23-28 岁</text>
+      <text class="info-item">· 每人 $750（原价 $949，省 $199）</text>
+      <text class="info-item">· 一人统一购买，其余人获得兑换码</text>
+      <text class="info-item">· 适用于 Ikon Base Pass 26/27 雪季</text>
+    </view>
+  </view>
+
+  <button
+    class="btn-primary submit-btn"
+    bindtap="onSubmit"
+    disabled="{{submitting}}"
+  >
+    {{submitting ? '创建中...' : '创建队伍'}}
+  </button>
+</view>

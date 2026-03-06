@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">我的队伍</text>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view
+      class="filter-tab {{activeTab === 'all' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="all"
+    >全部</view>
+    <view
+      class="filter-tab {{activeTab === 'open' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="open"
+    >招募中</view>
+    <view
+      class="filter-tab {{activeTab === 'full' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="full"
+    >已满员</view>
+    <view
+      class="filter-tab {{activeTab === 'purchased' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="purchased"
+    >已购买</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{filteredGroups.length === 0}}" class="empty-state">
+    <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">暂无队伍\n去大厅看看或发起一个新队伍</text>
+    <button class="btn-primary go-btn" bindtap="goHome">去组队大厅</button>
+  </view>
+
+  <view wx:else class="group-list">
+    <view
+      class="card group-card"
+      wx:for="{{filteredGroups}}"
+      wx:key="_id"
+      bindtap="goDetail"
+      data-id="{{item._id}}"
+    >
+      <view class="group-card-header">
+        <text class="group-name">{{item.name}}</text>
+        <text class="tag tag-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="group-card-members">
+        <view class="member-avatars">
+          <view
+            class="member-avatar"
+            wx:for="{{item.members}}"
+            wx:for-item="member"
+            wx:key="openId"
+            style="margin-left: {{index > 0 ? '-12rpx' : '0'}}"
+          >
+            <image
+              src="{{member.avatarUrl || '/images/default-avatar.png'}}"
+              mode="aspectFill"
+            ></image>
+          </view>
+        </view>
+        <text class="member-count">{{item.members.length}}/5</text>
+      </view>
+      <view class="group-card-footer">
+        <text class="group-time">{{item.createdAtText}}</text>
+        <text class="group-role">{{item.isCreator ? '我创建的' : '我加入的'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

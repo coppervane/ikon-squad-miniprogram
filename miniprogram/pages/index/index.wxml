@@ -1,0 +1,81 @@
+<view class="container">
+  <!-- 顶部横幅 -->
+  <view class="hero-banner">
+    <view class="hero-content">
+      <view class="hero-title">Ikon Pass Squad Pack</view>
+      <view class="hero-subtitle">26/27 雪季 · 5人组队 · 每人省$199</view>
+      <view class="hero-price">
+        <text class="price-new">$750</text>
+        <text class="price-old">$949</text>
+        <text class="price-label">/人</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作栏 -->
+  <view class="action-bar">
+    <button class="btn-primary" bindtap="goCreate">发起组队</button>
+  </view>
+
+  <!-- 队伍列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">正在招募的队伍</text>
+      <text class="section-count">{{groups.length}} 个队伍</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-state">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{groups.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无招募中的队伍\n快来发起第一个组队吧!</text>
+    </view>
+
+    <view wx:else class="group-list">
+      <view
+        class="card group-card"
+        wx:for="{{groups}}"
+        wx:key="_id"
+        bindtap="goDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="group-card-header">
+          <text class="group-name">{{item.name}}</text>
+          <text class="tag tag-{{item.status}}">{{item.statusText}}</text>
+        </view>
+        <view class="group-card-note" wx:if="{{item.note}}">
+          <text>{{item.note}}</text>
+        </view>
+        <view class="group-card-members">
+          <view class="member-avatars">
+            <view
+              class="member-avatar"
+              wx:for="{{item.members}}"
+              wx:for-item="member"
+              wx:key="openId"
+              style="margin-left: {{index > 0 ? '-12rpx' : '0'}}"
+            >
+              <image
+                src="{{member.avatarUrl || '/images/default-avatar.png'}}"
+                mode="aspectFill"
+              ></image>
+            </view>
+            <view class="member-slots" wx:for="{{5 - item.members.length}}" wx:key="*this">
+              <view class="member-avatar empty-slot">
+                <text>+</text>
+              </view>
+            </view>
+          </view>
+          <text class="member-count">{{item.members.length}}/5 人</text>
+        </view>
+        <view class="group-card-footer">
+          <text class="group-time">{{item.createdAtText}}</text>
+          <text class="group-creator">发起人: {{item.creatorName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
